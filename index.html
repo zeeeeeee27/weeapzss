@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - BSIT Students</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #d32f2f 0%, #388e3c 50%, #ffffff 100%);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Snow animation */
+        .snow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        /* Dancing Santa in the center */
+        .santa {
+            position: santa;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4em;
+            animation: 100s infinite;
+            z-index: 0;
+            opacity: 10;
+        }
+        @keyframes dance {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            25% { transform: translate(-50%, -50%) rotate(10deg) scale(1.1); }
+            50% { transform: translate(-50%, -50%) rotate(-10deg) scale(1.1); }
+            75% { transform: translate(-50%, -50%) rotate(10deg) scale(1.1); }
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+            background: rgba(211, 47, 47, 0.9);
+            width: 100%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            position: relative;
+            z-index: 1;
+            margin-top: 100px; /* To avoid overlap with Santa */
+        }
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            overflow: hidden;
+            width: 300px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 3px solid #d32f2f;
+            position: relative;
+        }
+        .card::before {
+            content: '🎄';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5em;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 15px;
+            text-align: center;
+            background: linear-gradient(135deg, #388e3c 0%, #d32f2f 100%);
+            color: #fff;
+        }
+        .card-content h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.5em;
+        }
+        .card-content p {
+            margin: 0;
+            font-weight: bold;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #F2D3D3;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        .modal-content::before {
+            content: '❄️';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 2em;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: #d32f2f;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .details {
+            margin-top: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .details img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #388e3c;
+        }
+        .details .info {
+            flex: 1;
+        }
+        .details p {
+            margin: 5px 0;
+            color: #F57373;
+        }
+        .details strong {
+            color: #F57373;
+        }
+    </style>
+</head>
+<body>
+    <div class="snow">
+        <!-- Generate snowflakes dynamically with JS -->
+    </div>
+    <div class="dancing-santa">🎅</div>
+    <header>
+        <h1>🎅 BSIT Student 2-H Portfolios🎄</h1>
+    </header>
+    <div class="container">
+        <div class="card" onclick="openModal('john')">
+            <img src="C:\Users\Mark John\Pictures\download 4.jpg" alt="John Mark Saribay">
+            <div class="card-content">
+                <h2>John Mark Saribay</h2>
+                <p>BSIT Student</p>
+            </div>
+        </div>
+        <div class="card" onclick="openModal('menard')">
+            <img src="C:\Users\Mark John\Pictures\download 2.jpg" alt="Menard Estabillo">
+            <div class="card-content">
+                <h2>Menard Estabillo</h2>
+                <p>BSIT Student</p>
+            </div>
+        </div>
+        <div class="card" onclick="openModal('janrey')">
+            <img src="C:\Users\Mark John\Pictures\download.jpg" alt="Janrey Ramirez">
+            <div class="card-content">
+                <h2>Janrey Ramirez</h2>
+                <p>BSIT Student</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for details -->
+    <div id="john-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('john')">&times;</span>
+            <h2>John Mark Saribay</h2>
+            <div class="details">
+                <img src="C:\Users\Mark John\Pictures\download 4.jpg" alt="John Mark Saribay">
+                <div class="info">
+                    <p><strong>Age:</strong> 19 Years Old</p>
+                    <p><strong>Birthday:</strong> November 27, 2005</p>
+                    <p><strong>Address:</strong> Kita Kita, Balungao, Pangasinan</p>
+                    <p><strong>Hobbies:</strong> Playing Online Games, Basketball, Playing acoustic guitar, Listening to Music</p>
+                    <p><strong>Course:</strong> BSIT</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="menard-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('menard')">&times;</span>
+            <h2>Menard Estabillo</h2>
+            <div class="details">
+                <img src="C:\Users\Mark John\Pictures\download 2.jpg" alt="Menard Estabillo">
+                <div class="info">
+                    <p><strong>Age:</strong> 19 Years Old</p>
+                    <p><strong>Birthday:</strong> May 20, 2006</p>
+                    <p><strong>Address:</strong> San Rafael, San Nicolas, Pangasinan</p>
+                    <p><strong>Hobbies:</strong> Reading Books, Composer, Dancing, Watching Movies, Playing Online Games, Basketball</p>
+                    <p><strong>Course:</strong> BSIT</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="janrey-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('janrey')">&times;</span>
+            <h2>Janrey Ramirez</h2>
+            <div class="details">
+                <img src="C:\Users\Mark John\Pictures\download.jpg" alt="Janrey Ramirez">
+                <div class="info">
+                    <p><strong>Age:</strong> 19 Years Old</p>
+                    <p><strong>Birthday:</strong> August 18, 2006</p>
+                    <p><strong>Address:</strong> San Aurelio 2nd, Balungao, Pangasinan</p>
+                    <p><strong>Hobbies:</strong> Singing, Playing Online Games, Basketball, Listening to Music</p>
+                    <p><strong>Course:</strong> BSIT</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id + '-modal').style.display = 'block';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id + '-modal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Generate snowflakes
+        function createSnowflakes() {
+            const snowContainer = document.querySelector('.snow');
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.width = snowflake.style.height = Math.random() * 5 + 2 + 'px';
+                snowContainer.appendChild(snowflake);
+            }
+        }
+        createSnowflakes();
+    </script>
+    <script src="script.js" defer></script>
+</body>
+</html>
+
+ <h1> Click the photo to view details</h1> 
+
